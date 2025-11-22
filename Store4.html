@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketBnB - Seller Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL VARIABLES (Consistent with previous pages) --- */
+        :root {
+            --primary-accent: #FF385C;
+            --text-dark: #222222;
+            --text-medium: #717171;
+            --bg-light: #FFFFFF;
+            --bg-offset: #F7F7F7;
+            --border-color: #DDDDDD;
+            --card-radius: 12px;
+            --btn-radius: 8px;
+            --font-stack: 'Inter', sans-serif;
+            --section-padding-y: 40px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-stack);
+            color: var(--text-dark);
+            background-color: var(--bg-offset); /* Slightly off-white background for dashboard */
+            line-height: 1.5;
+            padding-top: 80px; /* Space for the fixed header */
+        }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
+        img { max-width: 100%; display: block; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* --- FIXED HEADER (Similar to Buyer Home, but simpler) --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 100;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 22px; font-weight: 700; color: var(--primary-accent);
+            display: flex; align-items: center; flex-shrink: 0;
+        }
+        .logo svg { height: 28px; width: 28px; margin-right: 8px; fill: currentColor; }
+
+        .header-nav { display: flex; align-items: center; gap: 24px; }
+        .nav-link { font-weight: 500; font-size: 15px; padding: 8px 12px; border-radius: var(--btn-radius); }
+        .nav-link:hover { background-color: var(--bg-offset); }
+        .nav-link.active { color: var(--primary-accent); border-bottom: 2px solid var(--primary-accent); padding-bottom: 6px; }
+
+        .user-menu {
+            display: flex; align-items: center; padding: 6px 6px 6px 12px;
+            border: 1px solid var(--border-color); border-radius: 30px; gap: 10px; cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .user-menu:hover { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .user-avatar { height: 28px; width: 28px; background-color: var(--text-medium); border-radius: 50%; }
+
+        /* --- MAIN DASHBOARD LAYOUT --- */
+        .dashboard-main {
+            padding: var(--section-padding-y) 0;
+        }
+        .dashboard-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: var(--text-dark);
+        }
+
+        /* --- STATS GRID --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: var(--section-padding-y);
+        }
+        .stat-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+        }
+        .stat-label {
+            font-size: 15px;
+            color: var(--text-medium);
+            margin-bottom: 8px;
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .stat-trend {
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+        .stat-trend.positive { color: #28a745; font-weight: 600; }
+        .stat-trend.negative { color: #dc3545; font-weight: 600; }
+
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: var(--btn-radius);
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--primary-accent);
+            color: white;
+        }
+        .btn-primary:hover { background-color: #d90b3e; }
+
+        .btn-secondary {
+            background-color: var(--text-dark);
+            color: white;
+        }
+        .btn-secondary:hover { background-color: #000000; }
+
+        .btn-outline {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+        .btn-outline:hover { background-color: var(--bg-light); border-color: var(--text-dark); }
+
+
+        /* --- LISTINGS TABLE --- */
+        .card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--section-padding-y);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+        }
+        .card-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .listing-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .listing-table th, .listing-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .listing-table th {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .listing-table tr:last-child td {
+            border-bottom: none;
+        }
+        .listing-table td {
+            font-size: 15px;
+            color: var(--text-dark);
+            vertical-align: middle;
+        }
+        .listing-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .listing-thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--btn-radius);
+            background-color: var(--bg-offset);
+            border: 1px solid var(--border-color);
+        }
+        .listing-title {
+            font-weight: 600;
+        }
+        .listing-status {
+            font-size: 13px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .status-active { background-color: #e6ffe6; color: #28a745; }
+        .status-pending { background-color: #fffbe6; color: #ffc107; }
+        .status-draft { background-color: #e6f7ff; color: #007bff; }
+        .status-sold { background-color: #ffe6e6; color: #dc3545; }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .table-actions .btn {
+            padding: 8px 12px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            background: white;
+            color: var(--text-dark);
+        }
+        .table-actions .btn:hover { background-color: var(--bg-offset); }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-nav { display: none; } /* Hide main nav on small screens */
+            .dashboard-title { font-size: 28px; }
+            .stats-grid { grid-template-columns: 1fr; } /* Stack stats cards */
+            .listing-table th, .listing-table td { padding: 10px 8px; font-size: 14px;}
+            .listing-table th:nth-child(3), .listing-table td:nth-child(3) { display: none; } /* Hide 'Views' column */
+            .listing-table th:nth-child(4), .listing-table td:nth-child(4) { display: none; } /* Hide 'Orders' column */
+            .listing-thumbnail { width: 40px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="Store2.html" class="logo">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            MarketBnB Seller
+        </a>
+
+        <nav class="header-nav">
+            <a href="#" class="nav-link active">Dashboard</a>
+            <a href="#listings" class="nav-link">Listings</a>
+            <a href="#" class="nav-link">Orders</a>
+            <a href="#" class="nav-link">Analytics</a>
+            <a href="#" class="nav-link">Messages</a>
+        </nav>
+
+        <div class="user-menu">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M4 8h24v2H4zM4 16h24v2H4zM4 24h24v2H4z"/></svg>
+            <div class="user-avatar"></div>
+        </div>
+    </header>
+
+    <main class="dashboard-main container">
+        <h1 class="dashboard-title">Seller Dashboard</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Sales (Last 30 Days)</div>
+                <div class="stat-value">$1,250.75</div>
+                <div class="stat-trend positive">↑ 15% from last month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active Listings</div>
+                <div class="stat-value">12</div>
+                <div class="stat-trend">2 new this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Pending Orders</div>
+                <div class="stat-value">3</div>
+                <div class="stat-trend negative">↓ 1 overdue</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Views (Last 30 Days)</div>
+                <div class="stat-value">5,890</div>
+                <div class="stat-trend positive">↑ 8% from last month</div>
+            </div>
+        </div>
+
+        <div class="card" id="listings">
+            <div class="card-header">
+                <h3>Your Listings</h3>
+                <a href="seller-new-listing.html" class="btn btn-primary">➕ Create New Listing</a>
+            </div>
+
+            <table class="listing-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Views</th>
+                        <th>Orders</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="listing-item-info">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=60&q=80" alt="Red Sneakers" class="listing-thumbnail">
+                                <span class="listing-title">Limited Edition Sneakers</span>
+                            </div>
+                        </td>
+                        <td>$120.00</td>
+                        <td>250</td>
+                        <td>2</td>
+                        <td><span class="listing-status status-active">Active</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn">Edit</button>
+                                <button class="btn">View</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="listing-item-info">
+                                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-1.2.1&auto=format&fit=crop&w=60&q=80" alt="Mid-century Desk" class="listing-thumbnail">
+                                <span class="listing-title">Mid-century Writing Desk</span>
+                            </div>
+                        </td>
+                        <td>$550.00</td>
+                        <td>180</td>
+                        <td>1</td>
+                        <td><span class="listing-status status-pending">Pending</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn">Edit</button>
+                                <button class="btn">View</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="listing-item-info">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=60&q=80" alt="Headphones" class="listing-thumbnail">
+                                <span class="listing-title">Premium Noise Canceling Headphones</span>
+                            </div>
+                        </td>
+                        <td>$240.00</td>
+                        <td>310</td>
+                        <td>0</td>
+                        <td><span class="listing-status status-active">Active</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn">Edit</button>
+                                <button class="btn">View</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="listing-item-info">
+                                <img src="https://images.unsplash.com/photo-1593799641374-f4ba22a78a1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=60&q=80" alt="Camera" class="listing-thumbnail">
+                                <span class="listing-title">1970s Vintage Film Camera</span>
+                            </div>
+                        </td>
+                        <td>$185.00</td>
+                        <td>45</td>
+                        <td>0</td>
+                        <td><span class="listing-status status-draft">Draft</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn">Edit</button>
+                                <button class="btn">Publish</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</body>
+</html>

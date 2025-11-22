@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to MarketBnB - Choose Your Path</title>
+    <a href="Store.html"></a>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL VARIABLES & RESET (Same as before for consistency) --- */
+        :root {
+            --primary-accent: #FF385C; /* The Airbnb reddish-pink */
+            --text-dark: #222222;
+            --text-medium: #717171;
+            --bg-light: #FFFFFF;
+            --bg-offset: #F7F7F7;
+            --border-color: #DDDDDD;
+            --card-radius: 24px; /* Slightly rounder for big welcome cards */
+            --btn-radius: 8px;
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-stack);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.4;
+        }
+        a { text-decoration: none; cursor: pointer; }
+        img { max-width: 100%; display: block; }
+
+        /* --- SIMPLE HEADER --- */
+        /* Keeps branding present but unobtrusive */
+        .simple-header {
+            padding: 24px 40px;
+            position: absolute; /* Sits on top without pushing content down */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-accent);
+            display: flex; align-items: center;
+        }
+        .logo svg { height: 32px; width: 32px; margin-right: 8px; fill: currentColor; }
+
+
+        /* --- WELCOME CONTAINER --- */
+        /* Centers everything vertically and horizontally */
+        .welcome-container {
+            min-height: 100vh; /* Full viewport height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 24px 40px; /* Top padding accounts for header */
+            background: linear-gradient(to bottom, #ffffff 0%, #fcfcfc 100%);
+        }
+
+        .headline-wrapper {
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+        .main-headline {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+        .sub-headline {
+            font-size: 18px;
+            color: var(--text-medium);
+        }
+
+        /* --- THE CHOICE CARDS GRID --- */
+        .choice-grid {
+            display: flex;
+            gap: 32px;
+            max-width: 900px;
+            width: 100%;
+            flex-wrap: wrap; /* Ensures stack on mobile */
+            justify-content: center;
+        }
+
+        /* --- INDIVIDUAL CARD STYLING --- */
+        .role-card {
+            flex: 1; /* Takes equal width */
+            min-width: 300px;
+            max-width: 420px;
+            background: white;
+            border-radius: var(--card-radius);
+            /* Subtle shadow that grows on hover */
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            overflow: hidden; /* Ensures image respects rounded corners */
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .role-card:hover {
+            /* The "lift" effect common in modern UI */
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .card-image-header {
+            height: 240px;
+            width: 100%;
+            position: relative;
+        }
+        .card-image-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 32px;
+            flex-grow: 1; /* Pushes button to bottom */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .role-title { font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+        .role-description { color: var(--text-medium); margin-bottom: 32px; flex-grow: 1; }
+
+        /* --- BUTTONS --- */
+        .btn-large {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: var(--btn-radius);
+            text-align: center;
+            transition: background 0.2s;
+        }
+        
+        /* Differentiating the buttons visually */
+        .btn-buyer {
+            background-color: var(--primary-accent);
+            color: white;
+        }
+        .btn-buyer:hover { background-color: #d90b3e; }
+
+        .btn-seller {
+            background-color: var(--text-dark);
+            color: white;
+        }
+        .btn-seller:hover { background-color: #000000; }
+
+        /* Responsive tweak for small screens */
+        @media (max-width: 768px) {
+            .main-headline { font-size: 32px; }
+            .choice-grid { flex-direction: column; align-items: center; }
+            .role-card { width: 100%; max-width: 100%; }
+            .card-image-header { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="simple-header">
+        <a href="#" class="logo">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            MarketBnB
+        </a>
+    </header>
+
+    <main class="welcome-container">
+        <div class="headline-wrapper">
+            <h1 class="main-headline">How will you use MarketBnB today?</h1>
+            <p class="sub-headline">Join millions of people discovering unique goods and building businesses.</p>
+        </div>
+
+        <div class="choice-grid">
+            
+            <a href="Store3.html" class="role-card">
+                <div class="card-image-header">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Shopping">
+                </div>
+                <div class="card-content">
+                    <h2 class="role-title">I want to buy</h2>
+                    <p class="role-description">Discover unique items, connect with local sellers, and find exactly what you're looking for.</p>
+                    <span class="btn-large btn-buyer">Explore Listings</span>
+                </div>
+            </a>
+
+            <a href="Store4.html" class="role-card">
+                <div class="card-image-header">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Working on business">
+                </div>
+                <div class="card-content">
+                    <h2 class="role-title">I want to sell</h2>
+                    <p class="role-description">Turn your goods into income. Set up shop easily and reach customers everywhere.</p>
+                    <span class="btn-large btn-seller">Create a Shop</span>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
